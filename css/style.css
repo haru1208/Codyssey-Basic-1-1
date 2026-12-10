@@ -1,0 +1,1040 @@
+
+/* =========================================
+   1. CSS 변수
+========================================= */
+
+:root {
+    --color-bg: #FCFBF7;
+    --color-text: #343A34;
+    --color-sub: #747C72;
+    --color-primary: #78966F;
+    --color-card: #F3F7F0;
+    --color-header: rgba(255, 255, 255, 0.95);
+    --color-header-scrolled: rgba(225, 232, 221, 0.98);
+    --color-input: #FFFFFF;
+    --color-border: #E1E6DD;
+
+    --font-main: 'Pretendard', 'Noto Sans KR', sans-serif;
+    --radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================
+   2. 다크 모드
+========================================= */
+
+[data-theme="dark"] {
+    --color-bg: #202720;
+    --color-text: #EDF1EA;
+    --color-sub: #B0BBAE;
+    --color-primary: #A4C397;
+    --color-card: #303B30;
+    --color-header: rgba(32, 39, 32, 0.97);
+    --color-header-scrolled: rgba(15, 22, 15, 0.99);
+    --color-input: #303B30;
+    --color-border: #465344;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   3. 전체 기본 설정
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+section {
+    scroll-margin-top: 80px;
+}
+
+
+/* =========================================
+   4. Header
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--color-header);
+    box-shadow: var(--shadow);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+nav {
+    max-width: 1250px;
+    min-height: 72px;
+    margin: 0 auto;
+    padding: 12px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-menu a {
+    font-size: 15px;
+    color: var(--color-text);
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: var(--color-primary);
+}
+
+#theme-toggle {
+    padding: 9px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 24px;
+    color: var(--color-primary);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#menu-toggle {
+    display: none;
+    font-size: 24px;
+}
+
+
+/* =========================================
+   5. 스크롤 시 Header
+========================================= */
+
+header.scrolled {
+    background-color: var(--color-header-scrolled);
+    box-shadow: 0 5px 20px rgba(35, 48, 34, 0.22);
+    border-bottom: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] header.scrolled {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================
+   6. Hero 메인 화면
+========================================= */
+
+#hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    max-width: 1250px;
+    min-height: calc(100vh - 72px);
+    margin: 0 auto;
+    padding: 80px 55px;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 55px;
+}
+
+
+/* =========================================
+   7. Hero 장식 - 상단 나뭇잎
+========================================= */
+
+.hero-leaves-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 190px;
+    height: 165px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-leaves-top svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =========================================
+   8. Hero 왼쪽 텍스트
+========================================= */
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    padding-top: 15px;
+}
+
+#hero h1 {
+    display: inline-block;
+    position: relative;
+
+    font-size: clamp(48px, 5vw, 64px);
+    line-height: 1.25;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 24px;
+}
+
+#hero h1::after {
+    content: "";
+    position: absolute;
+
+    width: 100px;
+    height: 8px;
+
+    right: 0;
+    bottom: -9px;
+
+    border-bottom: 5px solid #B6CE9B;
+    border-radius: 50%;
+    transform: rotate(-4deg);
+}
+
+#hero h2 {
+    font-size: clamp(20px, 2vw, 25px);
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.hero-description {
+    color: var(--color-sub);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 38px;
+}
+
+
+/* =========================================
+   9. Hero 버튼
+========================================= */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 28px;
+
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+
+    border-radius: 16px;
+    font-weight: 600;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.btn-outline {
+    color: var(--color-primary);
+    background-color: transparent;
+    border: 1.5px solid var(--color-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-card);
+}
+
+
+/* =========================================
+   10. Hero 오른쪽 프로필 이미지
+========================================= */
+
+.hero-visual {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 510px;
+    height: 490px;
+
+    margin: 0 auto;
+}
+
+.hero-image-bg {
+    position: absolute;
+
+    width: 112%;
+    height: 91%;
+
+    top: 7%;
+    left: -5%;
+
+    background-color: #E9F0D9;
+
+    border-radius: 42% 58% 34% 66% / 45% 39% 61% 55%;
+    transform: rotate(-5deg);
+
+    z-index: -1;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    border-radius: 43% 57% 34% 66% / 38% 42% 58% 62%;
+
+    box-shadow: 0 15px 40px rgba(70, 90, 55, 0.12);
+}
+
+
+/* =========================================
+   11. 이미지 주변 장식
+========================================= */
+
+.hero-decoration {
+    position: absolute;
+    display: block;
+
+    width: 9px;
+    height: 32px;
+
+    background-color: #86A96C;
+    border-radius: 10px;
+}
+
+.hero-decoration-one {
+    top: 2%;
+    right: -4%;
+    transform: rotate(18deg);
+}
+
+.hero-decoration-two {
+    top: 12%;
+    right: -8%;
+    height: 22px;
+    transform: rotate(45deg);
+}
+
+
+/* =========================================
+   12. Hero 하단 곡선과 새싹
+========================================= */
+
+.hero-bottom-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 125px;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-bottom-decoration > svg {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-sprout {
+    position: absolute;
+    left: 65px;
+    bottom: 28px;
+
+    width: 65px;
+    height: 70px;
+}
+
+.sprout-stem {
+    position: absolute;
+    left: 31px;
+    bottom: 0;
+
+    width: 3px;
+    height: 44px;
+
+    background-color: #91B16E;
+    transform: rotate(-8deg);
+    border-radius: 5px;
+}
+
+.sprout-leaf {
+    position: absolute;
+    width: 27px;
+    height: 17px;
+
+    background-color: #A8C47C;
+    border-radius: 100% 0 100% 0;
+}
+
+.sprout-leaf.left {
+    left: 5px;
+    bottom: 30px;
+    transform: rotate(20deg);
+}
+
+.sprout-leaf.right {
+    left: 32px;
+    bottom: 43px;
+    transform: rotate(-35deg) scaleX(-1);
+}
+
+
+/* =========================================
+   13. About 영역
+========================================= */
+
+#about {
+    background-color: var(--color-card);
+    padding: 70px 24px;
+}
+
+#about > h2 {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+}
+
+.profile-image {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h3 {
+    font-size: 18px;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.about-text p {
+    color: var(--color-sub);
+    margin-bottom: 24px;
+}
+
+
+/* =========================================
+   14. Skills 영역
+========================================= */
+
+#skills {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+}
+
+#skills > h2,
+#projects > h2,
+#contact > h2 {
+    text-align: center;
+}
+
+#skills > p,
+#projects > p {
+    text-align: center;
+    color: var(--color-sub);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+
+    max-width: 900px;
+    margin: 32px auto 0;
+}
+
+.skill-item {
+    flex: 1 1 220px;
+    padding: 24px;
+
+    background-color: var(--color-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    transition: transform 0.2s;
+}
+
+.skill-item:hover {
+    transform: translateY(-4px);
+}
+
+.skill-item h3 {
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.skill-item p {
+    color: var(--color-sub);
+}
+
+
+/* =========================================
+   15. Projects 영역
+========================================= */
+
+#projects {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.project-card {
+    padding: 28px;
+
+    background-color: var(--color-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    color: var(--color-text);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.project-card h3 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.project-card p {
+    color: var(--color-sub);
+    font-size: 14px;
+}
+
+.project-card .project-link {
+    margin-top: 8px;
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#project-status {
+    text-align: center;
+    color: var(--color-sub);
+    margin-top: 24px;
+}
+
+
+/* =========================================
+   16. Contact 영역
+========================================= */
+
+#contact {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+}
+
+#contact > p {
+    text-align: center;
+    color: var(--color-sub);
+    margin-bottom: 32px;
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-group label {
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-input);
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--color-primary);
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-group.invalid input,
+.form-group.invalid textarea {
+    border-color: #E53935;
+}
+
+.error-message {
+    min-height: 20px;
+    font-size: 14px;
+    color: #E53935;
+}
+
+#contact-form .btn {
+    align-self: flex-start;
+}
+
+#form-status {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   17. Footer
+========================================= */
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    padding: 32px 24px;
+    border-top: 1px solid var(--color-border);
+}
+
+footer p {
+    color: var(--color-sub);
+    font-size: 14px;
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+}
+
+.social-links a {
+    color: var(--color-primary);
+}
+
+
+/* =========================================
+   18. 맨 위로 버튼
+========================================= */
+
+#scroll-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    font-size: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+#scroll-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   19. 모바일 반응형
+========================================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 14px 16px;
+    }
+
+    .nav-menu {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        flex-direction: column;
+        gap: 20px;
+
+        padding: 24px;
+
+        background-color: var(--color-header);
+        box-shadow: var(--shadow);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    #menu-toggle {
+        display: block;
+    }
+
+    #hero {
+        min-height: auto;
+        padding: 65px 24px 130px;
+
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero-text {
+        order: 1;
+        padding-top: 15px;
+    }
+
+    #hero h1 {
+        font-size: 48px;
+    }
+
+    #hero h2 {
+        font-size: 19px;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-visual {
+        order: 2;
+
+        width: 85%;
+        height: 360px;
+    }
+
+    .hero-leaves-top {
+        width: 120px;
+        height: 120px;
+    }
+
+    .hero-bottom-decoration {
+        height: 100px;
+    }
+
+    .hero-sprout {
+        left: 25px;
+        bottom: 12px;
+        transform: scale(.8);
+        transform-origin: bottom left;
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .profile-image {
+        width: 240px;
+        height: 240px;
+    }
+
+    .about-text {
+        width: 100%;
+    }
+
+    .skill-item {
+        flex: 1 1 100%;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   20. 작은 모바일 화면
+========================================= */
+
+@media (max-width: 420px) {
+
+    .logo {
+        font-size: 16px;
+    }
+
+    #theme-toggle {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+    #hero h1 {
+        font-size: 42px;
+    }
+
+    #hero h2 {
+        font-size: 17px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        width: 100%;
+        height: 300px;
+    }
+
+}
+
+
+/* =========================================
+   21. 스크롤 애니메이션
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 움직임 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   MY PORTFOLIO 로고 이미지
+========================================= */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+}
+
+.logo-sprout {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo span {
+    font-weight: 700;
+}
+
+
+/* =========================================
+   새 상단 나뭇잎 이미지
+   images/hero-leaves.png
+   원본 이미지 비율 유지
+========================================= */
+
+#hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.hero-leaves-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    display: block;
+    width: clamp(360px, 48vw, 650px);
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* =========================================
+   새 하단 새싹 + 물결 이미지
+   images/hero-bottom.png
+   이미지 전체를 한 장으로 사용하고
+   원본 비율을 유지해 가로로 늘어나지 않게 함
+========================================= */
+
+.hero-bottom-image {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* 본문과 프로필이 장식 이미지보다 앞에 표시되도록 유지 */
+#hero .hero-text,
+#hero .hero-visual {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================
+   모바일 이미지 크기
+========================================= */
+
+@media (max-width: 768px) {
+    .logo-sprout {
+        width: 34px;
+        height: 34px;
+    }
+
+    .hero-leaves-top {
+        top: 0;
+        left: 0;
+        width: min(82vw, 390px);
+        height: auto;
+    }
+
+    .hero-bottom-image {
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 420px) {
+    .logo-sprout {
+        width: 30px;
+        height: 30px;
+    }
+
+    .hero-leaves-top {
+        width: min(86vw, 350px);
+    }
+}
