@@ -24,6 +24,8 @@ const formStatus = document.querySelector('#form-status');
 
 const projectList = document.querySelector('#project-list');
 const projectStatus = document.querySelector('#project-status');
+const projectFilters = document.querySelector('#project-filters');
+const heroTyping = document.querySelector('#hero-typing');
 
 
 /* 2. 기본 설정 */
@@ -172,9 +174,6 @@ const scrollToSection = (target) => {
 
     if (!target) return;
 
-    /* Home은 Hero 제목 위치가 아니라
-       페이지의 실제 최상단으로 이동 */
-
     if (target.id === 'hero') {
 
         window.scrollTo({
@@ -185,7 +184,6 @@ const scrollToSection = (target) => {
         return;
 
     }
-
 
     const headerHeight = header
         ? header.getBoundingClientRect().height
@@ -206,7 +204,6 @@ const scrollToSection = (target) => {
         scrollTarget.getBoundingClientRect().top -
         headerHeight -
         extraGap;
-
 
     window.scrollTo({
 
@@ -252,9 +249,6 @@ const handleScroll = () => {
 
     const currentScroll = window.scrollY;
 
-
-    /* 60px 이상에서 헤더 색상 변경 */
-
     if (header) {
 
         header.classList.toggle(
@@ -263,9 +257,6 @@ const handleScroll = () => {
         );
 
     }
-
-
-    /* 300px 이상에서 맨 위로 버튼 표시 */
 
     if (scrollTopBtn) {
 
@@ -308,26 +299,60 @@ if (scrollTopBtn) {
 
 
 /* =========================================
-   8. 다크 모드
+   8. 다크 모드 + 시스템 설정 감지
 ========================================= */
 
-let theme = 'light';
+/*
+   동작 순서
+
+   1. 저장된 수동 테마가 있는지 확인
+   2. 저장된 테마가 있으면 해당 테마 적용
+   3. 저장된 테마가 없으면 시스템 테마 적용
+   4. 수동 버튼 클릭 시 테마 변경 및 저장
+   5. 수동 설정이 없을 때만 시스템 테마 변경을 따라감
+*/
+
+const THEME_STORAGE_KEY = 'portfolio-theme-preference';
+
+const darkQuery = window.matchMedia(
+    '(prefers-color-scheme: dark)'
+);
+
+let hasManualTheme = false;
+
+let theme = darkQuery.matches ? 'dark' : 'light';
 
 
-/* 저장된 테마 불러오기 */
+/* 저장된 사용자 테마 확인 */
 
 try {
 
-    theme = localStorage.getItem('theme') || 'light';
+    const savedTheme = localStorage.getItem(
+        THEME_STORAGE_KEY
+    );
+
+    if (
+        savedTheme === 'dark' ||
+        savedTheme === 'light'
+    ) {
+
+        theme = savedTheme;
+
+        hasManualTheme = true;
+
+    }
 
 } catch (error) {
 
-    console.warn('테마 설정을 불러오지 못했습니다.');
+    console.warn(
+        '테마 설정을 불러오지 못했습니다.',
+        error
+    );
 
 }
 
 
-/* 테마 화면 반영 */
+/* 테마 적용 함수 */
 
 const renderTheme = () => {
 
@@ -336,39 +361,57 @@ const renderTheme = () => {
     if (themeToggle) {
 
         themeToggle.textContent =
+            theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+
+        themeToggle.setAttribute(
+            'aria-label',
             theme === 'dark'
-                ? 'Light Mode'
-                : 'Dark Mode';
+                ? '라이트 모드로 전환'
+                : '다크 모드로 전환'
+        );
+
+        themeToggle.setAttribute(
+            'aria-pressed',
+            String(theme === 'dark')
+        );
 
     }
 
 };
 
 
+/* 최초 테마 적용 */
+
 renderTheme();
 
 
-/* 테마 버튼 클릭 */
+/* 수동 테마 전환 및 저장 */
 
 if (themeToggle) {
 
     themeToggle.addEventListener('click', () => {
 
+        hasManualTheme = true;
+
         theme = theme === 'dark'
             ? 'light'
             : 'dark';
 
-
         try {
 
-            localStorage.setItem('theme', theme);
+            localStorage.setItem(
+                THEME_STORAGE_KEY,
+                theme
+            );
 
         } catch (error) {
 
-            console.warn('테마 설정을 저장하지 못했습니다.');
+            console.warn(
+                '테마 설정을 저장하지 못했습니다.',
+                error
+            );
 
         }
-
 
         renderTheme();
 
@@ -377,8 +420,92 @@ if (themeToggle) {
 }
 
 
+/* 시스템 테마 변경 감지 */
+
+const handleSystemThemeChange = (event) => {
+
+    // 수동으로 선택한 테마가 있으면 유지
+    if (hasManualTheme) return;
+
+    theme = event.matches ? 'dark' : 'light';
+
+    renderTheme();
+
+};
+
+
+if (typeof darkQuery.addEventListener === 'function') {
+
+    darkQuery.addEventListener(
+        'change',
+        handleSystemThemeChange
+    );
+
+} else if (typeof darkQuery.addListener === 'function') {
+
+    // 구형 브라우저 호환
+    darkQuery.addListener(handleSystemThemeChange);
+
+}
+
+
 /* =========================================
-   9. 스크롤 애니메이션
+   9. Hero 타이핑 효과
+========================================= */
+
+if (heroTyping) {
+
+    const greeting = '안녕하세요!';
+
+    const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (reduceMotion) {
+
+        heroTyping.textContent = greeting;
+
+        heroTyping.classList.add('typing-complete');
+
+    } else {
+
+        heroTyping.textContent = '';
+
+        let typingIndex = 0;
+
+        const typeNextCharacter = () => {
+
+            heroTyping.textContent = greeting.slice(
+                0,
+                typingIndex
+            );
+
+            typingIndex += 1;
+
+            if (typingIndex <= greeting.length) {
+
+                window.setTimeout(
+                    typeNextCharacter,
+                    150
+                );
+
+            } else {
+
+                heroTyping.classList.add('typing-complete');
+
+            }
+
+        };
+
+        window.setTimeout(typeNextCharacter, 250);
+
+    }
+
+}
+
+
+/* =========================================
+   10. 스크롤 애니메이션
 ========================================= */
 
 if ('IntersectionObserver' in window) {
@@ -407,7 +534,6 @@ if ('IntersectionObserver' in window) {
 
     );
 
-
     revealSections.forEach((section) => {
 
         observer.observe(section);
@@ -426,7 +552,7 @@ if ('IntersectionObserver' in window) {
 
 
 /* =========================================
-   10. 폼 유효성 검사
+   11. 폼 유효성 검사
 ========================================= */
 
 if (contactForm) {
@@ -435,8 +561,6 @@ if (contactForm) {
 
     const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-
-    /* 입력값 검사 규칙 */
 
     const rules = {
 
@@ -477,8 +601,6 @@ if (contactForm) {
     };
 
 
-    /* 개별 입력 필드 검사 */
-
     const checkField = (input) => {
 
         if (!input || !rules[input.name]) return true;
@@ -489,7 +611,9 @@ if (contactForm) {
 
         if (!group) return errorText === '';
 
-        const errorElement = group.querySelector('.error-message');
+        const errorElement = group.querySelector(
+            '.error-message'
+        );
 
         if (errorElement) {
 
@@ -522,9 +646,9 @@ if (contactForm) {
     });
 
 
-    /* 제출 시 전체 검사 */
+    /* 제출 및 Formspree 전송 */
 
-    contactForm.addEventListener('submit', (event) => {
+    contactForm.addEventListener('submit', async (event) => {
 
         event.preventDefault();
 
@@ -540,11 +664,13 @@ if (contactForm) {
 
         ];
 
-
         if (!results.every((result) => result)) {
 
             if (formStatus) {
-                formStatus.textContent = '';
+
+                formStatus.textContent =
+                    '입력 내용을 확인해 주세요.';
+
             }
 
             return;
@@ -552,27 +678,110 @@ if (contactForm) {
         }
 
 
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        const originalButtonText = submitButton
+            ? submitButton.textContent
+            : '';
+
+
+        if (submitButton) {
+
+            submitButton.disabled = true;
+
+            submitButton.textContent = '전송 중...';
+
+        }
+
         if (formStatus) {
 
             formStatus.textContent =
-                '입력 내용이 모두 확인되었습니다.';
+                '메시지를 전송하고 있어요...';
 
         }
 
 
-        contactForm.reset();
+        try {
 
-        contactForm.querySelectorAll('.form-group').forEach((group) => {
+            const response = await fetch(
+                'https://formspree.io/f/mbgygdnz',
+                {
+                    method: 'POST',
+                    body: new FormData(contactForm),
+                    headers: {
+                        Accept: 'application/json'
+                    }
+                }
+            );
 
-            group.classList.remove('invalid');
 
-            const errorElement = group.querySelector('.error-message');
+            const result = await response.json();
 
-            if (errorElement) {
-                errorElement.textContent = '';
+            if (!response.ok) {
+
+                const detail = result.errors
+                    ?.map((item) => item.message)
+                    .join(' ') || '';
+
+                throw new Error(
+                    detail || '메시지를 전송하지 못했습니다.'
+                );
+
             }
 
-        });
+
+            contactForm.reset();
+
+            contactForm.querySelectorAll(
+                '.form-group'
+            ).forEach((group) => {
+
+                group.classList.remove('invalid');
+
+                const errorElement = group.querySelector(
+                    '.error-message'
+                );
+
+                if (errorElement) {
+
+                    errorElement.textContent = '';
+
+                }
+
+            });
+
+
+            if (formStatus) {
+
+                formStatus.textContent =
+                    '메시지가 정상적으로 전송됐어요. 감사합니다!';
+
+            }
+
+        } catch (error) {
+
+            console.error('문의 전송 오류:', error);
+
+            if (formStatus) {
+
+                formStatus.textContent =
+                    '전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
+
+            }
+
+        } finally {
+
+            if (submitButton) {
+
+                submitButton.disabled = false;
+
+                submitButton.textContent = originalButtonText;
+
+            }
+
+        }
 
     });
 
@@ -580,7 +789,7 @@ if (contactForm) {
 
 
 /* =========================================
-   11. GitHub 프로젝트 상태 관리
+   12. GitHub 프로젝트 상태 관리
 ========================================= */
 
 let projectState = {
@@ -590,6 +799,11 @@ let projectState = {
     repos: []
 
 };
+
+
+/* 현재 선택된 프로젝트 기술 필터 */
+
+let activeProjectFilter = 'all';
 
 
 /* 상태 변경 */
@@ -610,7 +824,7 @@ const setProjectState = (newState) => {
 
 
 /* =========================================
-   12. HTML 특수문자 처리
+   13. HTML 특수문자 처리
 ========================================= */
 
 const escapeHTML = (value) => {
@@ -645,7 +859,7 @@ const escapeHTML = (value) => {
 
 
 /* =========================================
-   13. 프로젝트 카드 생성
+   14. 프로젝트 카드 생성
 ========================================= */
 
 const createCard = (repo) => {
@@ -665,8 +879,6 @@ const createCard = (repo) => {
     ];
 
 
-    /* 기술 태그 생성 */
-
     const tagHTML = tags.map((tag) => {
 
         return `
@@ -678,33 +890,35 @@ const createCard = (repo) => {
     }).join('');
 
 
-    /* 카드 생성 */
-
     return `
 
-        <a
-            class="project-card"
-            href="${url}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="${name} GitHub 저장소 열기"
-        >
+        <article class="project-item">
 
-            <h3>${name}</h3>
+            <a
+                class="project-card"
+                href="${url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="${name} GitHub 저장소 열기"
+            >
 
-            <p class="project-description">
-                ${description}
-            </p>
+                <h3>${name}</h3>
 
-            <div class="project-tags">
-                ${tagHTML}
-            </div>
+                <p class="project-description">
+                    ${description}
+                </p>
 
-            <span class="project-link">
-                View on GitHub →
-            </span>
+                <div class="project-tags">
+                    ${tagHTML}
+                </div>
 
-        </a>
+                <span class="project-link">
+                    View on GitHub →
+                </span>
+
+            </a>
+
+        </article>
 
     `;
 
@@ -712,7 +926,79 @@ const createCard = (repo) => {
 
 
 /* =========================================
-   14. 프로젝트 화면 렌더링
+   15. 기술 태그 필터 버튼 생성
+========================================= */
+
+const renderProjectFilters = () => {
+
+    if (!projectFilters) return;
+
+    const tags = [...new Set(
+
+        projectState.repos.flatMap((repo) =>
+
+            projectSkills[repo.name] || [
+                repo.language || '기타'
+            ]
+
+        )
+
+    )].sort((a, b) => a.localeCompare(b, 'ko'));
+
+
+    const filters = ['all', ...tags];
+
+
+    projectFilters.innerHTML = filters.map((filter) => {
+
+        const label = filter === 'all'
+            ? '전체'
+            : filter;
+
+        const isActive = activeProjectFilter === filter;
+
+
+        return `
+
+            <button
+                type="button"
+                class="project-filter${isActive ? ' active' : ''}"
+                data-filter="${escapeHTML(filter)}"
+                aria-pressed="${isActive}"
+            >
+                ${escapeHTML(label)}
+            </button>
+
+        `;
+
+    }).join('');
+
+};
+
+
+/* 필터 버튼 클릭 */
+
+if (projectFilters) {
+
+    projectFilters.addEventListener('click', (event) => {
+
+        const button = event.target.closest('[data-filter]');
+
+        if (!button) return;
+
+        activeProjectFilter = button.dataset.filter;
+
+        renderProjectFilters();
+
+        renderProjects();
+
+    });
+
+}
+
+
+/* =========================================
+   16. 프로젝트 화면 렌더링
 ========================================= */
 
 const renderProjects = () => {
@@ -730,6 +1016,12 @@ const renderProjects = () => {
             '프로젝트를 불러오는 중이에요...';
 
         projectList.innerHTML = '';
+
+        if (projectFilters) {
+
+            projectFilters.innerHTML = '';
+
+        }
 
         return;
 
@@ -755,6 +1047,12 @@ const renderProjects = () => {
 
         projectList.innerHTML = '';
 
+        if (projectFilters) {
+
+            projectFilters.innerHTML = '';
+
+        }
+
         return;
 
     }
@@ -769,6 +1067,12 @@ const renderProjects = () => {
 
         projectList.innerHTML = '';
 
+        if (projectFilters) {
+
+            projectFilters.innerHTML = '';
+
+        }
+
         return;
 
     }
@@ -778,15 +1082,41 @@ const renderProjects = () => {
 
     projectStatus.textContent = '';
 
-    projectList.innerHTML = repos
+    renderProjectFilters();
+
+
+    const visibleRepos = activeProjectFilter === 'all'
+
+        ? repos
+
+        : repos.filter((repo) => {
+
+            const tags = projectSkills[repo.name] || [
+                repo.language || '기타'
+            ];
+
+            return tags.includes(activeProjectFilter);
+
+        });
+
+
+    projectList.innerHTML = visibleRepos
         .map(createCard)
         .join('');
+
+
+    if (visibleRepos.length === 0) {
+
+        projectStatus.textContent =
+            '선택한 기술 태그에 해당하는 프로젝트가 없습니다.';
+
+    }
 
 };
 
 
 /* =========================================
-   15. GitHub API 요청
+   17. GitHub API 요청
 ========================================= */
 
 const fetchProjects = async () => {
@@ -899,7 +1229,7 @@ const fetchProjects = async () => {
 
 
 /* =========================================
-   16. 재시도 버튼
+   18. 재시도 버튼
 ========================================= */
 
 if (projectStatus) {
@@ -918,7 +1248,7 @@ if (projectStatus) {
 
 
 /* =========================================
-   17. 페이지 시작
+   19. 페이지 시작
 ========================================= */
 
 fetchProjects();

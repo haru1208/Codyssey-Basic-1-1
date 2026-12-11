@@ -617,7 +617,7 @@ nav {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
     align-items: stretch;
     gap: 15px;
     width: 100%;
@@ -626,6 +626,11 @@ nav {
 }
 
 /* 프로젝트 카드 */
+
+.project-item {
+    display: grid;
+    min-width: 0;
+}
 
 .project-card {
     display: flex;
@@ -1176,7 +1181,7 @@ footer p {
     /* Projects */
 
     .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
         gap: 17px;
     }
 
@@ -1340,7 +1345,7 @@ footer p {
     /* Projects */
 
     .projects-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
         gap: clamp(16px, 1.6vw, 22px);
         margin-top: 26px;
     }
@@ -1413,4 +1418,103 @@ footer p {
 :focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 3px;
+}
+
+/* =========================================
+   21. WIDE SCREEN RESPONSIVE
+========================================= */
+
+@media (min-width: 1600px) {
+    #hero {
+        padding-inline: max(
+            78px,
+            calc((100% - 1400px) / 2)
+        );
+
+        min-height: calc(100svh - var(--header-height));
+    }
+
+    .hero-text {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   선택 과제: Hero 타이핑 효과
+========================================= */
+
+#hero-typing {
+    display: inline-block;
+    min-height: 1em;
+}
+
+#hero-typing::after {
+    display: inline-block;
+    width: 2px;
+    height: 0.9em;
+    margin-left: 4px;
+    background: currentColor;
+    vertical-align: -0.06em;
+    content: "";
+    animation: typing-caret 750ms steps(1, end) infinite;
+}
+
+#hero-typing.typing-complete::after {
+    animation: none;
+    opacity: 0;
+}
+
+@keyframes typing-caret {
+    50% { opacity: 0; }
+}
+
+
+/* =========================================
+   선택 과제: 프로젝트 기술 태그 필터
+========================================= */
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin: 22px auto 0;
+}
+
+.project-filter {
+    min-height: 34px;
+    padding: 6px 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-sub);
+    font-size: 13px;
+    font-weight: 650;
+    transition: background-color var(--transition), color var(--transition),
+        border-color var(--transition), transform var(--transition);
+}
+
+.project-filter:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+.project-filter.active {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #FFFFFF;
+}
+
+#contact-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #hero-typing::after {
+        animation: none;
+    }
 }

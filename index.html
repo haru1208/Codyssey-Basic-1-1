@@ -28,7 +28,7 @@
 
                 <img
                     src="images/sprout-logo.png"
-                    alt=""
+                    alt="초록색 두 잎 새싹 로고"
                     class="logo-sprout"
                 >
 
@@ -80,16 +80,15 @@
             <!-- 상단 왼쪽 나뭇잎 이미지 -->
             <img
                 src="images/hero-leaves.png"
-                alt=""
+                alt="왼쪽 상단의 초록색 나뭇잎 일러스트"
                 class="hero-leaves-top"
-                aria-hidden="true"
             >
 
 
             <!-- 왼쪽 소개 -->
             <div class="hero-text">
 
-                <h1>안녕하세요!</h1>
+                <h1><span id="hero-typing" aria-label="안녕하세요!">안녕하세요!</span></h1>
 
                 <h2 class="hero-intro">
 
@@ -140,9 +139,8 @@
             <!-- 하단 물결과 새싹 이미지 -->
             <img
                 src="images/hero-bottom.png"
-                alt=""
+                alt="초록색 언덕과 작은 새싹을 그린 수채화 일러스트"
                 class="hero-bottom-image"
-                aria-hidden="true"
             >
 
         </section>
@@ -251,6 +249,9 @@
             <h2>Projects</h2>
 
             <p>GitHub에 저장된 나의 프로젝트입니다.</p>
+
+            <!-- 프로젝트 기술 태그 필터 -->
+            <div id="project-filters" class="project-filters" aria-label="기술별 프로젝트 필터"></div>
 
             <!-- API 로딩 / 에러 / 빈 상태 -->
             <div id="project-status" role="status"></div>
