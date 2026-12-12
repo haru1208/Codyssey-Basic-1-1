@@ -451,7 +451,7 @@ DOM(Document Object Model)은 브라우저가 HTML 문서를 읽어 만든 객�
 
 HTML에 onclick을 직접 작성하지 않고 JavaScript에서 이벤트를 관리함으로써 HTML의 구조와 JavaScript의 기능을 분리했습니다.
 
-### 10-4. ES6+ 문법과 배열 메서드
+### 10-4. JavaScript 문법과 배열 메서드
 
 **Arrow Function(화살표 함수)**
 
