@@ -318,37 +318,37 @@ Codyssey-Basic-1-1/
 
 실제 배포된 홈페이지와 기능 테스트 과정에서 촬영한 화면입니다.
 
-### 7-1. 데스크톱 메인 화면
+### 7-1. 데스크톱 메인 화면 (필수 과제)
 
 데스크톱 환경에서의 전체 디자인과 메인 소개 영역입니다.
 
 ![데스크톱 메인 화면](images/desktop-main.png)
 
-### 7-2. 모바일 메인 화면
+### 7-2. 모바일 메인 화면 (필수 과제)
 
 모바일 화면 크기에 맞춰 메뉴, 텍스트, 버튼 및 프로필 이미지의 배치를 조정했습니다.
 
 ![모바일 메인 화면](images/mobile-main.png)
 
-### 7-3. GitHub API 로딩 상태
+### 7-3. GitHub API 로딩 상태 (필수 과제)
 
 개발자 도구의 Network 탭에서 Slow 4G 환경을 설정하여 API 요청 중 로딩 문구가 표시되는 것을 확인했습니다.
 
 ![GitHub API 로딩 화면](images/projects-loading.png)
 
-### 7-4. Contact 문의 접수 결과
+### 7-4. Contact 문의 접수 결과 (선택 과제)
 
 Formspree 대시보드에서 실제 문의 메시지가 정상적으로 접수된 결과입니다.
 
 ![Formspree 문의 접수 결과](images/formspree-submission.png)
 
-### 7-5. 시스템 다크 모드
+### 7-5. 시스템 다크 모드 (선택 과제)
 
 Windows 10 시스템 테마를 어둡게 설정하고 Microsoft Edge에서 홈페이지에 다크 모드가 자동 적용되는 것을 확인했습니다.
 
 ![시스템 다크 모드](images/system-dark-mode.png)
 
-### 7-6. 시스템 라이트 모드
+### 7-6. 시스템 라이트 모드 (선택 과제)
 
 Windows 10 시스템 테마를 밝게 설정하고 Microsoft Edge에서 홈페이지에 라이트 모드가 자동 적용되는 것을 확인했습니다.
 
