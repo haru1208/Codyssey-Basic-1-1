@@ -1,10 +1,10 @@
-# 김선미의 포트폴리오 웹사이트
+# Haru의 포트폴리오 웹사이트
 
 HTML, CSS, JavaScript를 활용하여 직접 제작한 개인 포트폴리오 웹사이트입니다.
 
 AI 올인원 과정에서 웹 개발을 배우며 구현한 기능과 학습 과정을 프로젝트로 정리했습니다.
 
-**Live Demo:** [김선미의 포트폴리오 바로가기](https://haru1208.github.io/Codyssey-Basic-1-1/)
+**Live Demo:** [Haru의 포트폴리오 바로가기](https://haru1208.github.io/Codyssey-Basic-1-1/)
 
 **GitHub Repository:** [Codyssey-Basic-1-1](https://github.com/haru1208/Codyssey-Basic-1-1)
 
